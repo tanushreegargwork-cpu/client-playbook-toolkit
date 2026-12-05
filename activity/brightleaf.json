@@ -1,0 +1,68 @@
+{
+ "as_of": "2026-12-05",
+ "client": "brightleaf",
+ "events": [
+  {
+   "date": "2026-11-02",
+   "kind": "task_done",
+   "text": "Triage clinic ops inbox"
+  },
+  {
+   "date": "2026-11-03",
+   "kind": "task_done",
+   "text": "Triage clinic ops inbox"
+  },
+  {
+   "date": "2026-11-04",
+   "kind": "task_done",
+   "text": "Triage clinic ops inbox"
+  },
+  {
+   "date": "2026-11-05",
+   "kind": "task_done",
+   "text": "Triage clinic ops inbox"
+  },
+  {
+   "date": "2026-11-06",
+   "kind": "task_done",
+   "text": "Triage clinic ops inbox"
+  },
+  {
+   "date": "2026-11-09",
+   "kind": "task_done",
+   "text": "Triage clinic ops inbox"
+  },
+  {
+   "date": "2026-10-02",
+   "kind": "task_done",
+   "text": "Send monthly rota to Priya"
+  },
+  {
+   "date": "2026-11-02",
+   "kind": "task_done",
+   "text": "Send monthly rota to Priya"
+  },
+  {
+   "date": "2026-11-20",
+   "kind": "open",
+   "text": "Fix appointment reminder wording",
+   "owner": "Priya",
+   "due": "2026-12-10"
+  },
+  {
+   "date": "2026-11-15",
+   "kind": "preference",
+   "text": "Always call him Dr. Mehta"
+  },
+  {
+   "date": "2026-10-01",
+   "kind": "account",
+   "text": "Outlook ops mailbox"
+  },
+  {
+   "date": "2026-10-01",
+   "kind": "account",
+   "text": "WhatsApp group Brightleaf ops"
+  }
+ ]
+}
