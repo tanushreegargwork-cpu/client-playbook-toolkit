@@ -31,6 +31,18 @@ A VA with four clients lives in four sets of tools and four sets of rules: one c
 7. **AI step** (`ai_step.py`, `paste_loop.py`): see below.
 8. **Scoreboard** (`evaluate.py`): counts urgent messages caught and missed over `eval/labeled.json`. Labels were written by hand, not taken from the code. The code was not tuned to this set.
 
+## Approval queue and audit log
+
+`approval_queue.py` (demo step 6). Sweep drafts go into a queue. A person approves, edits or rejects each one.
+
+- "Approved" means a person said yes. Nothing is sent, and a test checks the module has no network or mail imports.
+- A draft the second check blocked cannot be approved. It must be edited first, and the edit runs the same guards.
+- A suspicious message needs a written note to approve. A rejection needs a reason. Approving needs a reviewer name.
+- You cannot decide an item twice. Refused actions are logged too.
+- The log is append-only, and each line holds a hash of the previous line (`verify_log`). Editing or deleting an old line is detected.
+
+Honest limit: this is tamper-evident, not tamper-proof. Someone who rewrites every line and every hash passes the check. `tests/test_queue.py` shows this on purpose. The reviewer name is typed, not authenticated.
+
 ## Review and improvements
 
 After a second AI assistant reviewed the first version, five changes were made or planned:
@@ -55,7 +67,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 61 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 73 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
