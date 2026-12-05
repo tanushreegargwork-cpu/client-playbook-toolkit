@@ -43,6 +43,16 @@ A VA with four clients lives in four sets of tools and four sets of rules: one c
 
 Honest limit: this is tamper-evident, not tamper-proof. Someone who rewrites every line and every hash passes the check. `tests/test_queue.py` shows this on purpose. The reviewer name is typed, not authenticated.
 
+## Handoff builder
+
+`handoff.py` (demo step 7). Builds a handoff note for the next VA from a client's playbook and an activity log (`activity/`, fake data).
+
+- Sections: who and how to work with them, Never and Approval rules, recurring tasks (3 or more times, with cadence and an OVERDUE flag), open items (age, past due, owner), preferences, accounts (names only), and a **Not found** list.
+- It only reports what is in the log. Missing pieces are listed, not guessed.
+- Log lines that mention a password, PIN, card code or API key are left out and counted.
+
+Honest limits: secrets are found by trigger words only. "Door code is 4417" gets through, and `tests/test_handoff.py` shows it. Recurring and overdue are simple rules (same text with numbers removed, 1.5 times the usual gap). The log is fake and tidy. A real log would be messier.
+
 ## Review and improvements
 
 After a second AI assistant reviewed the first version, five changes were made or planned:
@@ -67,7 +77,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 73 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 84 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
