@@ -53,6 +53,10 @@ Honest limit: this is tamper-evident, not tamper-proof. Someone who rewrites eve
 
 Honest limits: secrets are found by trigger words only. "Door code is 4417" gets through, and `tests/test_handoff.py` shows it. Recurring and overdue are simple rules (same text with numbers removed, 1.5 times the usual gap). The log is fake and tidy. A real log would be messier.
 
+## Skill file
+
+`skill/SKILL.md` is a wrapper for AI assistants that read skill files. It lists the steps (check the playbook, run the sweep, build a handoff, show drafts to the owner), the draft-only rules and the limits. It adds no new logic: it points at the code above. Tests check the front matter, that every file it names exists, and that the two commands it names run. They cannot check that an assistant actually follows it.
+
 ## Review and improvements
 
 After a second AI assistant reviewed the first version, five changes were made or planned:
@@ -77,7 +81,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 84 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 89 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
