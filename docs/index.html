@@ -47,9 +47,17 @@ a{color:var(--acc)}
 <p class="mut" style="margin-bottom:0">3. Paste ChatGPT's answer here:</p>
 <textarea id="ans" rows="5" placeholder="Paste the JSON answer"></textarea>
 <button id="chk">4. Check the answer</button><div id="aiout"></div></div>
+<h2>6. Approval queue and audit log</h2>
+<div class="card"><p class="mut" style="margin-top:0">Loads the current client's sweep drafts into a queue. A person approves, edits or rejects each one. "Approved" only means a person said yes: nothing is sent. Every action, including refused ones, goes into a log where each line holds a hash of the line before it.</p>
+<label class="mut" for="rev">Your name (required to approve)</label><input id="rev" value="" placeholder="e.g. Tanu">
+<label class="mut" for="note">Note or reason (required to reject, and to approve a suspicious message)</label><input id="note" value="">
+<button id="qload">Load sweep into queue</button><div id="qlist"></div><div id="qmsg" class="mut"></div>
+<h2 style="font-size:15px">Audit log</h2><pre id="qlog">(empty)</pre>
+<button id="qver" class="sec">Verify log</button> <button id="qtamper" class="sec">Tamper with entry 1 (demo)</button> <span id="qvres" class="mut"></span>
+<p class="mut">Honest limit: this catches edits to one old line. Someone who rewrites every line and hash would not be caught (the repo has a test that shows this).</p></div>
 <p class="mut">Code, tests and honest limits: see the repository README.</p>
 </main>
-<script src="data.js"></script><script src="engine.js"></script>
+<script src="data.js"></script><script src="engine.js"></script><script src="queue.js"></script>
 <script>
 const D=window.DEMO_DATA,E=window.Engine;
 const names={"client-brightleaf":["Brightleaf Clinics (formal client)","brightleaf"],"client-northpeak":["NorthPeak Travel (casual client)","northpeak"],"exec-maya-rao":["Maya Rao (exec)","maya"]};
@@ -93,4 +101,27 @@ document.getElementById("chk").onclick=()=>{
   const extra=r.ai_label?`<div class="mut">Rules said one thing, AI said <b>${esc(r.ai_label)}</b>: ${esc(r.ai_reason)}</div>`:"";
   document.getElementById("aiout").innerHTML=rowHtml(r,curMsg().text)+extra;
 };
+let Q=null;
+const qEsc=esc;
+function qRender(){
+  if(!Q)return;
+  document.getElementById("qlist").innerHTML=Object.values(Q.items).map(it=>`<div class="row" data-id="${it.id}"><span class="chip ${it.label}">${it.label.replace("_"," ")}</span><b>${qEsc(it.from)}</b> <span class="chip ${it.status.startsWith("approved")?"allow":it.status==="rejected"?"deny":"ask"}">${qEsc(it.status)}</span>
+  <div class="mut">${qEsc(it.text)}</div>${it.flags.map(f=>`<span class="chip flag">${qEsc(f)}</span>`).join("")}
+  ${["pending","needs_edit"].includes(it.status)?`<textarea rows="2" class="qd">${qEsc(it.draft||"")}</textarea><button class="qa">Approve</button> <button class="qe sec">Save edit</button> <button class="qr sec">Reject</button>`:(it.draft?`<div class="draft">${qEsc(it.draft)}</div>`:"")}</div>`).join("");
+  document.getElementById("qlog").textContent=Q.log.map(e=>`#${e.n} ${e.actor}: ${e.action} [${e.item}] ${e.detail}\n    hash ${e.hash.slice(0,12)}  prev ${e.prev.slice(0,12)}`).join("\n")||"(empty)";
+}
+document.getElementById("qload").onclick=()=>{
+  const pb=pbOf();Q=new QueueLib.Queue();for(const m of inboxOf())Q.add(pb,m,E.runChecked(pb,m));
+  document.getElementById("qmsg").textContent="";document.getElementById("qvres").textContent="";qRender();
+};
+document.getElementById("qlist").onclick=ev=>{
+  const row=ev.target.closest(".row");if(!row||!Q)return;const id=row.dataset.id,who=document.getElementById("rev").value.trim(),note=document.getElementById("note").value;
+  let r=null;
+  if(ev.target.classList.contains("qa"))r=Q.approve(id,who,note);
+  else if(ev.target.classList.contains("qe"))r=Q.edit(id,who||"?",row.querySelector(".qd").value);
+  else if(ev.target.classList.contains("qr"))r=Q.reject(id,who||"?",note);
+  if(r){document.getElementById("qmsg").textContent=r[0]?"Done.":"Refused: "+r[1];qRender();}
+};
+document.getElementById("qver").onclick=()=>{if(!Q)return;const v=QueueLib.verifyLog(Q.log);document.getElementById("qvres").textContent=v[0]?"Log is intact.":"Log is BROKEN at entry #"+v[1];};
+document.getElementById("qtamper").onclick=()=>{if(!Q||Q.log.length<2)return;Q.log[1].detail="edited later";qRender();document.getElementById("qvres").textContent="Entry #1 was changed. Press Verify log.";};
 </script></body></html>

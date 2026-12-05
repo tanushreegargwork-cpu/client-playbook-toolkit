@@ -171,6 +171,6 @@ ${msg.text}
     else if (row.draft === null && row.status === "no draft") { row.draft = draft(pb, msg, row.label); row.status = "waiting for approval"; }
     return row;
   }
-  const api = { buildPrompt, parseResponse, combine, loadPlaybook, classify, draft, runChecked, decide, suspicious, checkDraft, SIGNALS };
+  const api = { violations, buildPrompt, parseResponse, combine, loadPlaybook, classify, draft, runChecked, decide, suspicious, checkDraft, SIGNALS };
   if (typeof module !== "undefined") module.exports = api; else root.Engine = api;
 })(this);
