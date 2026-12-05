@@ -55,9 +55,14 @@ a{color:var(--acc)}
 <h2 style="font-size:15px">Audit log</h2><pre id="qlog">(empty)</pre>
 <button id="qver" class="sec">Verify log</button> <button id="qtamper" class="sec">Tamper with entry 1 (demo)</button> <span id="qvres" class="mut"></span>
 <p class="mut">Honest limit: this catches edits to one old line. Someone who rewrites every line and hash would not be caught (the repo has a test that shows this).</p></div>
+<h2>7. Handoff note for the next VA</h2>
+<div class="card"><p class="mut" style="margin-top:0">Builds a handoff note from the current client's playbook and a fake activity log. It only reports what is in the log, lists what it could not find, and leaves out any line that mentions a password, PIN or card code.</p>
+<button id="hb">Build handoff note</button> <button id="hc" class="sec">Copy note</button> <span id="hmsg" class="mut"></span>
+<pre id="hout">(press the button)</pre>
+<p class="mut">Honest limit: secrets are caught by trigger words only. A line like "door code is 4417" would get through, and a test shows this. Overdue means "later than 1.5 times its usual gap". It does not know about holidays.</p></div>
 <p class="mut">Code, tests and honest limits: see the repository README.</p>
 </main>
-<script src="data.js"></script><script src="engine.js"></script><script src="queue.js"></script>
+<script src="data.js"></script><script src="engine.js"></script><script src="queue.js"></script><script src="handoff.js"></script><script src="activity.js"></script>
 <script>
 const D=window.DEMO_DATA,E=window.Engine;
 const names={"client-brightleaf":["Brightleaf Clinics (formal client)","brightleaf"],"client-northpeak":["NorthPeak Travel (casual client)","northpeak"],"exec-maya-rao":["Maya Rao (exec)","maya"]};
@@ -124,4 +129,12 @@ document.getElementById("qlist").onclick=ev=>{
 };
 document.getElementById("qver").onclick=()=>{if(!Q)return;const v=QueueLib.verifyLog(Q.log);document.getElementById("qvres").textContent=v[0]?"Log is intact.":"Log is BROKEN at entry #"+v[1];};
 document.getElementById("qtamper").onclick=()=>{if(!Q||Q.log.length<2)return;Q.log[1].detail="edited later";qRender();document.getElementById("qvres").textContent="Entry #1 was changed. Press Verify log.";};
+document.getElementById("hb").onclick=()=>{
+  const a=window.DEMO_ACTIVITY[names[who.value][1]];
+  document.getElementById("hout").textContent=a?Handoff.build(pbOf(),a):"No activity log for this client in the demo. Pick NorthPeak or Brightleaf.";
+};
+document.getElementById("hc").onclick=async()=>{
+  try{await navigator.clipboard.writeText(document.getElementById("hout").textContent);document.getElementById("hmsg").textContent="Copied.";}
+  catch(e){document.getElementById("hmsg").textContent="Select the text and copy it.";}
+};
 </script></body></html>
