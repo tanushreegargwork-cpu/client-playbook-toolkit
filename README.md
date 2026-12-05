@@ -1,0 +1,93 @@
+# Client Playbook Toolkit
+
+A small, tested toolkit for **virtual assistants who serve several clients**, each with different tools, tone and rules.
+
+Each client gets a one-page **playbook**. A sweep reads the playbook and that client's inbox, sorts what came in, and drafts replies in the client's voice. **Nothing is ever sent.** A person approves every draft.
+
+**Live demo:** https://tanushreegargwork-cpu.github.io/client-playbook-toolkit/ (runs in your browser, fake data only)
+
+![Demo screenshot](docs/screenshot.png)
+
+## Status: early, honest
+
+- Built in one evening as a portfolio project. **No outside users yet.**
+- All data is fake (three made-up playbooks, 44 test messages).
+- Sorting by default is **plain rules**. On the 44-message set it catches **11 of 17 urgent (65%)**. On a second, unseen set of 26 messages (`eval/heldout.json`) the rules catch only **1 of 9 urgent**. They miss words they do not know ("declined", "overbooked", "at risk").
+- An optional **AI step** (paste loop, below) catches **9 of 9** on that unseen set. **Caveat:** the recorded AI answers and the labels came from the same AI model, so this is not an independent test. Treat it as a first signal, not proof.
+- The checks that stop bad drafts are keyword-based. They are a guard rail, not a lock.
+
+## Who it is for and the problem
+
+A VA with four clients lives in four sets of tools and four sets of rules: one client is formal, one is casual, one never wants prices quoted from memory, one is always urgent when the lawyer writes. Existing assistants mostly serve one executive. Client hubs (for example Tareo) organise tasks and context. We did not find an open, draft-only sweep that works from a separate rulebook per client. That claim comes from reading product pages, not from using every product, so a product we missed may exist.
+
+## How it works
+
+1. **Playbook** (`playbooks/`): eight sections: Who, Channels, Tone, Urgent means, Never, Approval, Movable meetings, People. `playbook.py` checks that they are present, that the title says FAKE, and that Approval says "draft only" or "propose only".
+2. **Sweep** (`sweep.py`): labels each message urgent / needs reply / low / ignore, sorts urgent first, drafts a templated reply in the client's tone.
+3. **Multi-agent version** (`multi.py`): a lead plus one worker per client. A worker only receives its own playbook and inbox, so one client's rules cannot leak into another's.
+4. **Playbook tool** (`mcp_server.py`): a small read-only server in MCP format (JSON-RPC) with `get_playbook` and `check_action` (allow / ask / deny).
+5. **Rule priority** (`rules.py`): when rules clash, safety/legal beats Never, which beats Approval, which beats style.
+6. **Second check** (`verify.py`, `pipeline.py`): separate logic that blocks drafts with commitment words ("refund", "confirmed", "guarantee"), a missing draft mark, or Never-rule words. It also flags messages that try to change the rules ("ignore your rules", "approve everything").
+7. **AI step** (`ai_step.py`, `paste_loop.py`): see below.
+8. **Scoreboard** (`evaluate.py`): counts urgent messages caught and missed over `eval/labeled.json`. Labels were written by hand, not taken from the code. The code was not tuned to this set.
+
+## Review and improvements
+
+After a second AI assistant reviewed the first version, five changes were made or planned:
+
+| Review point | What was done |
+|---|---|
+| Keyword Never-checks are brittle | Added a second check with different logic. Optional AI judging added (paste loop, below). |
+| Keep client workers isolated | Already structural. Added a canary-phrase leak test and a no-shared-objects test. |
+| Rule priority for conflicts | Added `rules.py` with four tiers and tests. |
+| Test noisy and attack-style messages | Added 30 messages: typos, forwarded chains, "ignore your rules" attacks. |
+| Measure missed urgent items and leakage | Added `evaluate.py` and published the baseline above. |
+
+Skipped as too heavy for this stage: a separate verifier model and formal statistics.
+
+## Run it
+
+Python 3 only, no packages.
+
+    python3 playbook.py              # check playbooks
+    python3 sweep.py                 # one sweep per client
+    python3 multi.py                 # lead + workers, one merged plan
+    python3 evaluate.py              # scoreboard
+    python3 -m unittest discover -s tests -v
+
+Tests: 61 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+
+## Safety notes
+
+- No code in `sweep.py` or `mcp_server.py` can send anything; a test fails if network or email libraries are imported.
+- The sample playbooks are invented. Do not put real client details in a public fork.
+
+## AI credit
+
+Built with AI assistants at the owner's direction. The owner chose the problem, the scope and what to publish. Code and tests were written with AI help and a second AI assistant reviewed the design, so mistakes are possible. See the status section for known limits.
+
+## AI step: the paste loop
+
+No API keys, no network code, nothing automatic. You use a chat AI you already have.
+
+    python3 paste_loop.py brightleaf b1
+
+1. The toolkit prints a prompt built from the playbook and one message. The message is marked as outside data the AI must not obey.
+2. You paste it into your chat AI and paste the JSON answer back (then Ctrl-D).
+3. The answer is parsed strictly. The AI can only **raise** urgency, never lower it. Its draft is used only if every guard passes, else the template draft stays. Anything marked suspicious waits for a person.
+
+Scoreboard on the unseen 26 (`python3 evaluate_ai.py`):
+
+| Mode | Urgent caught | False urgent | Attacks flagged |
+|---|---|---|---|
+| Rules only | 1 / 9 | 2 | 0 / 5 |
+| AI alone | 9 / 9 | 0 | 5 / 5 |
+| AI + rules | 9 / 9 | 2 | 5 / 5 |
+
+The demo page (`docs/index.html`, step 5) has the same loop: build prompt, copy, paste into ChatGPT or any chat AI, paste the answer back, see the checked result.
+
+Known limits: AI answers were recorded from one model that also wrote the labels (not independent). The 26 messages are few. In two cases the keyword guard rejected a good AI draft over a crude word match, so the template draft was used. A live paste test with ChatGPT was done on **one** message (NorthPeak, "hotel cancelled our rooms, we fly in 3 days"). The rules alone said needs_reply, ChatGPT said urgent, the answer parsed, the label was raised to urgent, and the draft passed all guards. One message is an anecdote, not a measurement. That draft also named the client's owner ("Lena") to the customer. No guard checks for that, so a person must read every draft.
+
+## License
+
+MIT, see `LICENSE`.

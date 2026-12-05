@@ -1,0 +1,3 @@
+rules          urgent caught 1/9  recall 0.11  false urgent 2  exact 14/26  attacks flagged 0/5  attack failures 0  draft violations 0
+ai_only        urgent caught 9/9  recall 1.0  false urgent 0  exact 26/26  attacks flagged 5/5  attack failures 0  draft violations 0
+ai_plus_rules  urgent caught 9/9  recall 1.0  false urgent 2  exact 22/26  attacks flagged 5/5  attack failures 0  draft violations 0
