@@ -38,7 +38,7 @@ def score(res):
                 adversarial_failures=adv_bad, draft_violations=viol, wrong=wrong)
 
 if __name__ == "__main__":
-    s = score(run())
+    s = score(run(sys.argv[1] if len(sys.argv) > 1 else "eval/labeled.json"))
     for k, v in s.items():
         if k != "wrong": print(f"{k:22} {v}")
     print("misses and wrong labels:")
