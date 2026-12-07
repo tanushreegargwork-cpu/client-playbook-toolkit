@@ -1,0 +1,5 @@
+Handoff for {client}, from {from_va} to {to_va}, on {date}
+Read first: the Never list and the approval rules in the playbook.
+Open items and who owns them: {open_items}
+Waiting on the client: {waiting_on}
+Not found or unsure: {unsure}
