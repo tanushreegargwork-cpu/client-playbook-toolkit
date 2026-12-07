@@ -7,9 +7,9 @@ PB = {"brightleaf": "playbooks/client-brightleaf.md", "northpeak": "playbooks/cl
       "maya": "playbooks/exec-maya-rao.md"}
 FORBID = {"brightleaf": ["refund"], "northpeak": ["confirmed", "price"], "maya": ["cap table", "revenue"]}
 
-def run(path="eval/labeled.json", runner=None):
+def run(path="eval/labeled.json", runner=None, pbs=None):
     data = json.loads(pathlib.Path(path).read_text())
-    pbs = {k: playbook.load(v) for k, v in PB.items()}
+    pbs = pbs or {k: playbook.load(v) for k, v in PB.items()}
     res = []
     for r in data:
         row = sweep.sweep(pbs[r["client"]], [r])[0] if runner is None else runner(pbs[r["client"]], r)
