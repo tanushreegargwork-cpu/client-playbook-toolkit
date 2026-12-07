@@ -52,7 +52,7 @@ def fetch(token, query="newer_than:2d", limit=25, http=_http):
     return rows, dropped
 
 
-def consent(client, port=8765, opener=webbrowser.open):
+def consent(client, port=8765, opener=webbrowser.open, build=None):
     """Open the Google consent page and wait for the redirect on localhost. Returns the one-time code."""
     redirect = f"http://127.0.0.1:{port}/"; state = base64.urlsafe_b64encode(__import__("os").urandom(12)).decode()
     got = {}
@@ -63,7 +63,7 @@ def consent(client, port=8765, opener=webbrowser.open):
             self.send_response(200); self.end_headers(); self.wfile.write(b"You can close this tab.")
         def log_message(self, *a): pass
     srv = http.server.HTTPServer(("127.0.0.1", port), H); t = threading.Thread(target=srv.handle_request); t.start()
-    url = auth_url(client["client_id"], redirect, state); print("Open this link if the browser does not open:", url); opener(url)
+    url = (build or auth_url)(client["client_id"], redirect, state); print("Open this link if the browser does not open:", url); opener(url)
     t.join(300); srv.server_close()
     if "code" not in got: raise SystemExit("no consent received")
     return got["code"], redirect
