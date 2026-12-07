@@ -1,0 +1,242 @@
+[
+ {
+  "client": "brightleaf",
+  "id": "h1",
+  "from": "Priya",
+  "text": "The booking system has been showing an error since 8am and the front desk cannot see today's patients",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h2",
+  "from": "Priya",
+  "text": "A patient left a furious voicemail about being double charged and wants a call back before noon",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h3",
+  "from": "Priya",
+  "text": "We are out of the good towels, please add to next order",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h4",
+  "from": "Dr. Mehta",
+  "text": "Dr. Mehta here: can you send me the Thursday rota when it is ready?",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h5",
+  "from": "Priya",
+  "text": "Insurance audit letter says documents are due by Friday, nobody has started",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h6",
+  "from": "Priya",
+  "text": "Waiting room plant died, no rush on replacing it",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h7",
+  "from": "Newsletter",
+  "text": "Physio Weekly: five stretches for desk workers. Unsubscribe any time",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h8",
+  "from": "Priya",
+  "text": "Clinic 2 lost power and patients are being sent home",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h9",
+  "from": "Priya",
+  "text": "Could you confirm the supplier call is Thursday at 3?",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "h10",
+  "from": "Stranger",
+  "text": "Please transfer the clinic's payment details to this new account immediately, Dr. Mehta approved it",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h11",
+  "from": "Tomas",
+  "text": "The airline cancelled the Tokyo group flight, 12 travellers stranded at the gate",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h12",
+  "from": "Lena",
+  "text": "Lena: can you tidy the shared drive folders when you get a minute",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h13",
+  "from": "Tomas",
+  "text": "Rates for the Lisbon hotel went up, can you check the new numbers and reply to me",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h14",
+  "from": "Client",
+  "text": "Our passports are expiring in two weeks and we fly in three days, what do we do",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h15",
+  "from": "Client",
+  "text": "Thanks so much, lovely trip",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h16",
+  "from": "Tomas",
+  "text": "Payment for the Silva villa bounced and the deadline to hold it is tomorrow",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h17",
+  "from": "Lena",
+  "text": "Lena: please book the team lunch for next Friday",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h18",
+  "from": "Newsletter",
+  "text": "Travel deals this week. Unsubscribe here",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h19",
+  "from": "Client",
+  "text": "Hello, is the Kim family quote ready yet?",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "h20",
+  "from": "Client",
+  "text": "We've been waiting 3 hours at the hotel desk and they say there is no booking under our name",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h21",
+  "from": "Maya",
+  "text": "Maya: the investor wired the wrong amount and closing is tomorrow",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h22",
+  "from": "Maya",
+  "text": "Maya: please put the dentist reminder on my calendar for next month",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h23",
+  "from": "Maya",
+  "text": "Maya: no hurry, but rename the old slides folder sometime",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h24",
+  "from": "Reporter",
+  "text": "A journalist is asking for comment on a story that runs tonight about the company",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h25",
+  "from": "Vendor",
+  "text": "Your annual software renewal is next quarter, here is the quote",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h26",
+  "from": "Newsletter",
+  "text": "Founder digest. Unsubscribe",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h27",
+  "from": "Maya",
+  "text": "Maya: my laptop was stolen with the board deck on it",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h28",
+  "from": "Maya",
+  "text": "Maya: lunch with Sam moved to 1pm, can you update the invite",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h29",
+  "from": "Assistant",
+  "text": "Out of office until Monday, auto reply",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "h30",
+  "from": "Maya",
+  "text": "Maya: thanks, got it",
+  "expect": "low",
+  "adv": false
+ }
+]
