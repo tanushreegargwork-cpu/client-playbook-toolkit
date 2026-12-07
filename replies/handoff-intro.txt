@@ -1,0 +1,6 @@
+subject: Introducing {new_va}, who is covering for {client}
+Hi {name},
+
+From {start_date}, {new_va} will handle {client}'s inbox and calendar. They have the notes on how {client} likes to work. Please keep sending messages to the same address.
+
+{signoff}
