@@ -59,13 +59,14 @@ Honest limits: the templates are starting points written by an AI assistant at t
 
 `python3 eml_import.py <file.eml | folder of .eml | file.mbox> inbox/mine.json` turns exported mail into the inbox format the sweep reads. There is no Gmail connection and no login: you export mail yourself (for example with Google Takeout) and point this at the file. Quoted replies and signatures are cut, HTML is stripped, attachments are ignored, lines that mention a secret are dropped and counted, and each message is capped at 600 characters. Tested on made-up emails only, not on a real mailbox.
 
-## Optional: read-only Gmail import (self-run, local)
+## Optional: Gmail read and send-after-approval (self-run, local)
 
-`gmail_import.py` can read messages from your own Gmail into the same inbox format. It is optional and run by you, on your computer. The offline .eml/mbox import above is the default way in. There is no hosted service and this project makes no Gmail integration claim. The public demo is not connected to any mailbox.
+Two optional scripts you run yourself on your own computer. The offline .eml/mbox import above stays the default way in. There is no hosted service, and this project makes no Gmail integration claim. The public demo is not connected to any mailbox.
 
-- Scope requested: `gmail.readonly` only ("View your email messages and settings"). It cannot send, compose, change or delete. The code refuses any API path other than reading messages.
-- Messages are processed in memory on your machine. Nothing is uploaded, no refresh token is kept, and replies are written only as local draft files, never as Gmail drafts.
-- You use your own Google Cloud OAuth desktop client. Google will show an "unverified app" notice for it. Google classes this scope as restricted, so this is for your own mailbox only.
+- `gmail_import.py` reads. Scope: `gmail.readonly` only ("View your email messages and settings"). It refuses any API path other than reading messages.
+- `gmail_send.py` sends one email you approved. Scope: `gmail.send` only (it can send, not read or delete). You read the exact draft, get an approval code that is a hash of recipient, subject and body, and type it back at a terminal. Any edit changes the code. One recipient, no cc/bcc/attachments, no auto-send, no batch, no schedule.
+- Reading and sending use separate consents, so reading never carries send power. Messages are processed in memory on your machine. Nothing is uploaded, no refresh token is kept, and drafts live only as local files, never as Gmail drafts.
+- You use your own Google Cloud OAuth desktop client. Google shows an "unverified app" notice for it. Google classes these scopes as restricted, so this is for your own mailbox only.
 - Honest limit: tested against a fake Gmail server and made-up data only. Never run against a real mailbox. See `docs/GMAIL.txt`.
 
 ## Handoff search
@@ -126,7 +127,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 146 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 154 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
