@@ -1,0 +1,6 @@
+subject: Reminder: invoice {invoice} due {due_date}
+Hi {name},
+
+A friendly reminder that invoice {invoice} is due on {due_date}. If it is already paid, please ignore this note. If something is wrong with it, tell me and I will check with {owner}.
+
+{signoff}
