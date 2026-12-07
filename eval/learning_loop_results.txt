@@ -1,0 +1,12 @@
+Learning loop re-test, December 7. Learned from the urgent messages the rules missed on labeled, heldout, heldout2, heldout3 and heldout4.
+Tested on heldout5 (24 new messages, 9 urgent), written before the learner ran. Run: python3 learn_eval.py
+
+setting        urgent caught   false urgent   exact label match
+no learning    2/9             0              17/24
+min_count=1    4/9             3              16/24
+min_count=2    2/9             0              17/24 (nothing learned, no word repeated)
+
+min_count=1 caught two more urgent messages ("froze") and added three false urgent ones, so exact matches went down by one.
+Words it learned include harmless ones ("guide", "page", "wants"). Single words from a few corrections do not generalise well.
+It proposes only. A person applies the words through the playbook history. With more real corrections it may do better; that is untested.
+The messages, labels and learner were all written by the same AI assistant. Real client messages will differ.
