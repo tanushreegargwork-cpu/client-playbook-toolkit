@@ -1,0 +1,6 @@
+subject: Re: {topic}
+Hi {name},
+
+Thanks for asking about {topic}. That is outside what I handle for {owner}, so I am passing it to {who}. They will reply by {when}.
+
+{signoff}
