@@ -31,6 +31,12 @@ A VA with four clients lives in four sets of tools and four sets of rules: one c
 7. **AI step** (`ai_step.py`, `paste_loop.py`): see below.
 8. **Scoreboard** (`evaluate.py`): counts urgent messages caught and missed over `eval/labeled.json`. Labels were written by hand, not taken from the code. The code was not tuned to this set.
 
+## Playbook templates
+
+`templates/` holds seven ready-to-edit client playbooks (hospitality, e-commerce, law office, coach, real estate, agency, clinic) and `templates/GUIDE.txt`, a 10-minute guide to filling one in. Copy one into `playbooks/`, replace every `[bracket]`, and run `python3 playbook.py playbooks`.
+
+Honest limits: the templates are starting points written by an AI assistant at the owner's direction. They have not been tested with real clients, and they are not legal, medical or financial guidance. The "Urgent means" lists are suggestions. How well the sort catches them depends on the words in your playbook, so the detection numbers above still apply. `tests/test_templates.py` checks that each template has the eight sections and no contact details, not that it fits your client.
+
 ## Approval queue and audit log
 
 `approval_queue.py` (demo step 6). Sweep drafts go into a queue. A person approves, edits or rejects each one.
@@ -81,7 +87,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 89 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 94 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
