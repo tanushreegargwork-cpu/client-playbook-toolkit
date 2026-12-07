@@ -42,6 +42,10 @@ Honest limits: the templates are starting points written by an AI assistant at t
 
 `replies/` holds eight plain-text templates (holding reply, urgent acknowledgement, reschedule, out of scope, payment reminder, booking confirmation, handoff introduction, handoff note header). `replies.py` fills the `{placeholders}` and refuses to produce text while any field is empty. It only fills text. It sends nothing, and a person reads every draft. The wording is generic and has not been tested with real clients. Try `python3 replies.py` to list the templates and their fields.
 
+## Weekly report builder
+
+`python3 weekly_report.py activity/northpeak.json [YYYY-MM-DD]` writes a plain report for the 7 days ending on that date: what was done (counted from log lines), what is still open or past due, questions logged for the client, and what is not in the report. It reports only what the log says, leaves out lines that mention a secret, and sends nothing. Tested on the two fake logs in `activity/`, not on real client data.
+
 ## Approval queue and audit log
 
 `approval_queue.py` (demo step 6). Sweep drafts go into a queue. A person approves, edits or rejects each one.
@@ -92,7 +96,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 100 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 106 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
