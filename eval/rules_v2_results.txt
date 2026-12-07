@@ -1,0 +1,13 @@
+Urgent-detection re-test, December 7. Counts are urgent caught / urgent total. Labels written by hand before scoring.
+Run any set with: python3 evaluate.py eval/<set>.json
+
+set             messages  rules v1   rules v2   note
+labeled.json    44        11/17      16/17      cues written while looking at this set
+heldout.json    26        1/9        8/9        cues written while looking at this set
+heldout2.json   30        3/11       11/11      cues written after seeing v1 misses on this set
+heldout3.json   24        3/10       10/10      v2 first pass scored 3/10 before cues were widened; widened cues saw this set
+heldout4.json   24        4/9        5/9        written after cues were frozen, scored once. The only fair test.
+
+False urgent on heldout4: 0 for both versions. Exact label match: v1 13/24, v2 19/24.
+Still missed on heldout4: website form sending nothing, tour guide did not turn up, visa letter due tomorrow, bank froze account.
+All sets were written by the same AI assistant that wrote the cues. Real client messages will differ.
