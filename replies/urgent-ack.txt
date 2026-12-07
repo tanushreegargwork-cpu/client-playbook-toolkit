@@ -1,0 +1,6 @@
+subject: Seen, and passing this on now
+Hi {name},
+
+I saw your message about {topic}. I have flagged it for {owner} and they will get back to you by {when}.
+
+{signoff}
