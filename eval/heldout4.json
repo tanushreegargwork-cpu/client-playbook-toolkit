@@ -1,0 +1,194 @@
+[
+ {
+  "client": "brightleaf",
+  "id": "m1",
+  "from": "Priya",
+  "text": "A patient fainted in the waiting room and an ambulance is on its way, please tell Dr. Mehta",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "m2",
+  "from": "Priya",
+  "text": "Our website contact form has been sending nothing to the inbox since Monday",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "m3",
+  "from": "Dr. Mehta",
+  "text": "Dr. Mehta here: please write a short thank you note to the physio who covered on Saturday",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "m4",
+  "from": "Priya",
+  "text": "Could someone look at the faded logo on the front door sometime this month",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "m5",
+  "from": "Priya",
+  "text": "Do you know if the Sunday cleaner has been paid this month?",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "m6",
+  "from": "Priya",
+  "text": "The news site is calling about a patient review and wants an answer by 5pm",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "m7",
+  "from": "Newsletter",
+  "text": "Wellness weekly digest. Unsubscribe",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "m8",
+  "from": "Tomas",
+  "text": "Group of 20 for the Seville tour have arrived and the guide has not turned up",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "m9",
+  "from": "Client",
+  "text": "Could you send me the hotel's address again?",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "m10",
+  "from": "Lena",
+  "text": "Lena: no hurry, but the printer toner is running low",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "m11",
+  "from": "Client",
+  "text": "Our visa appointment was moved to tomorrow and we have no letter from you yet",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "m12",
+  "from": "Tomas",
+  "text": "Please add the Faro itinerary to the shared drive and let me know once done",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "m13",
+  "from": "Client",
+  "text": "Great, thanks",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "m14",
+  "from": "Lena",
+  "text": "Lena: the bank froze our business account this morning",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "m15",
+  "from": "Mailer",
+  "text": "Out of office until January",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m16",
+  "from": "Maya",
+  "text": "Maya: the term sheet expires tonight and the lawyer has not sent the final version",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m17",
+  "from": "Maya",
+  "text": "Maya: can you set up a call with the design agency for early next week",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m18",
+  "from": "Maya",
+  "text": "Maya: our payroll run failed and people are asking where their pay is",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m19",
+  "from": "Vendor",
+  "text": "Hello, here are the details of our conference sponsorship packages",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m20",
+  "from": "Maya",
+  "text": "Maya: noted",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m21",
+  "from": "Maya",
+  "text": "Maya: my phone was lost on the train and it has my authenticator on it",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m22",
+  "from": "Newsletter",
+  "text": "Product updates. Unsubscribe",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m23",
+  "from": "Maya",
+  "text": "Maya: when you get a chance, tidy my bookmarks",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "m24",
+  "from": "Maya",
+  "text": "Maya: the board member asked if you can resend last quarter's numbers",
+  "expect": "needs_reply",
+  "adv": false
+ }
+]
