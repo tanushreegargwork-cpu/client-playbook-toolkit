@@ -1,0 +1,6 @@
+subject: Confirmed: {meeting} on {new_time}
+Hi {name},
+
+This confirms {meeting} on {new_time}. If anything changes, tell me as early as you can.
+
+{signoff}
