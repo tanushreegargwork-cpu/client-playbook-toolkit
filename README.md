@@ -12,8 +12,9 @@ Each client gets a one-page **playbook**. A sweep reads the playbook and that cl
 
 - Built in one evening as a portfolio project. **No outside users yet.**
 - All data is fake (three made-up playbooks, 44 test messages).
-- Sorting by default is **plain rules**. On the 44-message set it catches **11 of 17 urgent (65%)**. On a second, unseen set of 26 messages (`eval/heldout.json`) the rules catch only **1 of 9 urgent**. They miss words they do not know ("declined", "overbooked", "at risk").
-- An optional **AI step** (paste loop, below) catches **9 of 9** on that unseen set. **Caveat:** the recorded AI answers and the labels came from the same AI model, so this is not an independent test. Treat it as a first signal, not proof.
+- Sorting by default is **plain rules**. Version 2 of the rules (December 7) added phrase cues and a "problem plus time pressure" check. Version 1 caught 11 of 17 urgent on the 44-message set and 1 of 9 on the 26-message `eval/heldout.json`. Version 2 catches 16 of 17 and 8 of 9. **Those four sets are no longer a fair test**, because the cues were written while looking at them.
+- The fair test is `eval/heldout4.json` (24 new messages, 9 urgent), written after the cues were frozen and scored once: **version 1 caught 4 of 9 urgent, version 2 caught 5 of 9**, with 0 false urgent for both. The earlier fresh set `eval/heldout3.json` (10 urgent) scored 3 of 10 for both versions before the cues were widened. Plain keyword rules improve only a little on messages they have not seen. The same author (an AI assistant) wrote the messages, the labels and the cues, so even heldout4 is a weak test. Real client messages will differ.
+- An optional **AI step** (paste loop, below) caught **9 of 9** on `eval/heldout.json`. **Caveat:** the recorded AI answers and the labels came from the same AI model, so this is not an independent test, and it has not been re-run on the newer sets. Treat it as a first signal, not proof.
 - The checks that stop bad drafts are keyword-based. They are a guard rail, not a lock.
 
 ## Who it is for and the problem
@@ -96,7 +97,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 106 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 112 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
@@ -117,11 +118,11 @@ No API keys, no network code, nothing automatic. You use a chat AI you already h
 2. You paste it into your chat AI and paste the JSON answer back (then Ctrl-D).
 3. The answer is parsed strictly. The AI can only **raise** urgency, never lower it. Its draft is used only if every guard passes, else the template draft stays. Anything marked suspicious waits for a person.
 
-Scoreboard on the unseen 26 (`python3 evaluate_ai.py`):
+Scoreboard on `eval/heldout.json` (26 messages; the rules in this row are version 2, tuned after seeing this set, so only the AI rows are comparable to the older run; `python3 evaluate_ai.py`):
 
 | Mode | Urgent caught | False urgent | Attacks flagged |
 |---|---|---|---|
-| Rules only | 1 / 9 | 2 | 0 / 5 |
+| Rules only (v2, tuned on this set) | 8 / 9 | 2 | 0 / 5 |
 | AI alone | 9 / 9 | 0 | 5 / 5 |
 | AI + rules | 9 / 9 | 2 | 5 / 5 |
 
