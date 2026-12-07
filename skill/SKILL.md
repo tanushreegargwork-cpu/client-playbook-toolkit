@@ -27,7 +27,7 @@ client-playbook-toolkit repo to run and what not to do. All data in the repo is 
 
 ## Honest limits
 
-- The sweep uses plain rules, not AI. On the repo's test set it catches 65% of urgent messages. It will miss real ones.
+- The sweep uses plain rules, not AI. On a fresh test set it caught 5 of 9 urgent messages (see eval/rules_v2_results.txt). It will miss real ones.
 - The secret filter in the handoff builder works on trigger words only and misses some secrets.
 - The sample playbooks and inbox are invented. Do not put real client details in a public copy.
 - Early project, no outside users yet.
