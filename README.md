@@ -47,6 +47,14 @@ Honest limits: the templates are starting points written by an AI assistant at t
 
 `python3 weekly_report.py activity/northpeak.json [YYYY-MM-DD]` writes a plain report for the 7 days ending on that date: what was done (counted from log lines), what is still open or past due, questions logged for the client, and what is not in the report. It reports only what the log says, leaves out lines that mention a secret, and sends nothing. Tested on the two fake logs in `activity/`, not on real client data.
 
+## Playbook versioning
+
+`playbook_history.py` keeps an append-only history of every playbook change (who, when, which sections, a note, the full text). Changing the **Never** or **Approval** section is refused unless a named approver is given, and nothing is written when it is refused. Rollback is a new version, so history is never rewritten. Each history line holds a hash of the one before, so an edited old line is detected. That is tamper-evident, not tamper-proof. `python3 playbook_history.py log history client-x.md` prints the log. The approver is a name you type: it records who said yes, it cannot prove it.
+
+## Reply check
+
+`reply_check.py` fills a reply template and runs it through the same guards as a sweep draft: Never-rule word stems, commitment words (refund, guarantee, promise), secrets, leftover `{fields}`, length. It matches word stems, so it can flag harmless text. A guard rail, not a lock. It sends nothing.
+
 ## Approval queue and audit log
 
 `approval_queue.py` (demo step 6). Sweep drafts go into a queue. A person approves, edits or rejects each one.
@@ -97,7 +105,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 112 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 124 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
