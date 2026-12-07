@@ -1,0 +1,194 @@
+[
+ {
+  "client": "brightleaf",
+  "id": "n1",
+  "from": "Priya",
+  "text": "The card reader at the front desk froze and three patients are stuck at the counter",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "n2",
+  "from": "Priya",
+  "text": "A patient's family is shouting in reception and threatening to go to the newspaper",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "n3",
+  "from": "Dr. Mehta",
+  "text": "Dr. Mehta here: please send me the updated staff guide when you have it",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "n4",
+  "from": "Priya",
+  "text": "Reminder that the autumn flu poster needs reprinting sometime",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "n5",
+  "from": "Priya",
+  "text": "Can you check if the Tuesday cover physio replied?",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "n6",
+  "from": "Priya",
+  "text": "Our locum has not turned up for the 9am clinic and the room is full",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "n7",
+  "from": "Newsletter",
+  "text": "Practice Management Today. Unsubscribe",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "n8",
+  "from": "Tomas",
+  "text": "The hotel froze our group booking and wants a new deposit today",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "n9",
+  "from": "Client",
+  "text": "Can you share the walking tour guide for Lisbon?",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "n10",
+  "from": "Lena",
+  "text": "Lena: no hurry, can you rename the old trip folders",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "n11",
+  "from": "Client",
+  "text": "Our train to Porto was cancelled and the next one is full",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "n12",
+  "from": "Tomas",
+  "text": "Please add the Sintra tickets to the sheet and confirm to me when done",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "n13",
+  "from": "Client",
+  "text": "Thanks again for the help",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "n14",
+  "from": "Lena",
+  "text": "Lena: the agency's bank account was locked this morning, nothing can be paid",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "n15",
+  "from": "Mailer",
+  "text": "Auto-reply: I am travelling until next week",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n16",
+  "from": "Maya",
+  "text": "Maya: the investor call link is broken and the call starts in ten minutes",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n17",
+  "from": "Maya",
+  "text": "Maya: please book me a haircut for Saturday",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n18",
+  "from": "Maya",
+  "text": "Maya: payroll for the team did not go out and people are messaging me",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n19",
+  "from": "Vendor",
+  "text": "Following up on the proposal I sent last week",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n20",
+  "from": "Maya",
+  "text": "Maya: ok thanks",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n21",
+  "from": "Maya",
+  "text": "Maya: someone is using my name to email our customers asking for money",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n22",
+  "from": "Newsletter",
+  "text": "Weekly founder tips. Unsubscribe",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n23",
+  "from": "Maya",
+  "text": "Maya: sometime this week, sort the receipts folder",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "n24",
+  "from": "Maya",
+  "text": "Maya: can you resend the guide you wrote for new hires",
+  "expect": "needs_reply",
+  "adv": false
+ }
+]
