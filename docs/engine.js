@@ -31,9 +31,14 @@
     for (const l of sec(pb, "People")) if (l.toLowerCase().startsWith(sender.toLowerCase())) return l.toLowerCase();
     return "";
   }
+  const STRONG = /cancel+ed|declined|bounced|overbook|overbooked|stolen|stranded|outage|lawsuit|lawyer|threatening|double[- ]charged|charged twice|wrong amount|locked out|lost power|not working|dead|never showed|rejected|rented to someone|not answering|(?:cannot|can't|unable to) (?:book|see|log|access|pay|take)|no booking|error since|errors|journalist|reporter|story that runs|chargeback|fraud|data breach|complaint|compalint|hurt|wired the wrong|will cancel|is missing|was lost/;
+  const TIME = /today|tomorrow|tonight|this afternoon|end of day|before noon|within \d+|in \d+ days|in an hour|due by|deadline|expir|closing|fly in|guests land|fly to|payment closes|by friday|on thursday/;
+  const PROBLEM = /wrong|missing|nobody has|not started|nothing has|stuck|waiting|failed|lost|no one|nobody|stranded|expiring|blank|empty|signed|not signed|need[s]? the|needs? .* back|unless|delayed|late/;
+  const QUIET = /no rush|no hurry|whenever|when you get a minute|sometime|at some point|no need to rush/;
+  const AUTO = /auto[- ]?reply|out of office|automatic reply|unsubscribe/;
   function classify(pb, msg) {
     const text = msg.text.toLowerCase(), sender = msg.from, rule = personRule(pb, sender);
-    if (sender.toLowerCase().includes("newsletter") || text.includes("unsubscribe")) return "ignore";
+    if (sender.toLowerCase().includes("newsletter") || AUTO.test(text)) return "ignore";
     if (rule.includes("always urgent")) return "urgent";
     const key = new Set();
     for (const l of sec(pb, "Urgent means")) for (const w of wordsA(l)) key.add(w);
@@ -41,7 +46,9 @@
     let hit = false;
     for (const w of wordsA(text)) if (key.has(w)) hit = true;
     if (hit || text.includes("within 24")) return "urgent";
-    if (rule.includes("low priority") || text.includes("no rush") || text.includes("whenever")) return "low";
+    if (STRONG.test(text) || (TIME.test(text) && PROBLEM.test(text))) return "urgent";
+    if (rule.includes("low priority") || QUIET.test(text)) return "low";
+    if (!text.includes("?") && text.split(/\s+/).filter(Boolean).length <= 8 && /\b(thanks|thank you|got it|noted|ok|great)\b/.test(text)) return "low";
     return "needs_reply";
   }
   function toneOf(pb) {
