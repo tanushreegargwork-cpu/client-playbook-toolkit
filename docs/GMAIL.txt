@@ -12,3 +12,20 @@ This needs your own Google OAuth client. Instinct cannot create it for you.
 8. Run the sweep on the result. Read every draft. Nothing is sent.
 
 Limits: not tested against a real Gmail account. Use the offline eml_import.py if you do not want to create an OAuth client.
+
+SENDING AFTER APPROVAL (optional, separate script, separate consent)
+
+Reading and sending are two scripts with two permissions, so reading never carries send power.
+1. Write a draft file, for example reply.txt:
+     To: person@example.com
+     Subject: Re: their subject
+     (blank line)
+     Your reply text.
+   One recipient only. No cc, bcc or attachments. The sweep's drafts are text you copy into this file after reading them.
+2. Read it exactly as it will go, and get its approval code:  python3 gmail_send.py show reply.txt
+3. Edit and run show again as often as you like. Every change gives a new code.
+4. Send:  python3 gmail_send.py send reply.txt client_secret.json
+   It prints the full email, you type the code back, then Google's consent screen appears.
+5. The permission for sending is "gmail.send": it lets the app send email on your behalf. It cannot read, list, change or delete mail.
+6. It never runs without a person typing the code at a terminal, and it sends one email per run. There is no auto-send, no batch mode and no schedule.
+Limits: not tested against a real Gmail account (fake server only). Self-run only. Google treats Gmail scopes as restricted, so this is for your own mailbox, not a service for other people.
