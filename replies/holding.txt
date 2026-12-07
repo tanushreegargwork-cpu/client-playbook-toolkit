@@ -1,0 +1,6 @@
+subject: Got your message
+Hi {name},
+
+Thanks for writing. I have your message and will come back to you by {when}. If something here cannot wait that long, tell me and I will pass it on right away.
+
+{signoff}
