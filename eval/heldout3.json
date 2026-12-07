@@ -1,0 +1,194 @@
+[
+ {
+  "client": "brightleaf",
+  "id": "k1",
+  "from": "Priya",
+  "text": "Patient says the new physio hurt her shoulder and she wants to speak to a manager today",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "k2",
+  "from": "Priya",
+  "text": "Card machine at clinic 3 is dead and we cannot take payments",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "k3",
+  "from": "Dr. Mehta",
+  "text": "Dr. Mehta here: could you draft a reply to the equipment supplier about the delayed delivery",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "k4",
+  "from": "Priya",
+  "text": "The fridge in the staff room is making a noise, someone could look at it next week",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "k5",
+  "from": "Priya",
+  "text": "Do we have the signed lease for clinic 2 on file? The landlord is asking",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "k6",
+  "from": "Priya",
+  "text": "Health department visit is tomorrow and the cleaning log is blank for the whole month",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "brightleaf",
+  "id": "k7",
+  "from": "Newsletter",
+  "text": "Clinic Owners Monthly. Unsubscribe in one click",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "k8",
+  "from": "Tomas",
+  "text": "Our coach driver for the Rome transfer is not answering and the guests land in an hour",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "k9",
+  "from": "Client",
+  "text": "Hi, can you resend the itinerary PDF?",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "k10",
+  "from": "Lena",
+  "text": "Lena: the office plants need watering at some point, no big deal",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "k11",
+  "from": "Client",
+  "text": "The villa we paid for has been rented to someone else, we are at the door",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "k12",
+  "from": "Tomas",
+  "text": "Can you add the Porto museum tickets to the shared sheet when you can",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "k13",
+  "from": "Client",
+  "text": "Thank you!",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "k14",
+  "from": "Lena",
+  "text": "Lena: invoice from the bus company shows the wrong total and payment closes Friday",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "northpeak",
+  "id": "k15",
+  "from": "Mailer",
+  "text": "Automatic reply: I am away until the 20th",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k16",
+  "from": "Maya",
+  "text": "Maya: our biggest customer says they will cancel the contract unless I call them back this afternoon",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k17",
+  "from": "Maya",
+  "text": "Maya: please find a time with Dev next week for a catch up",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k18",
+  "from": "Maya",
+  "text": "Maya: the website is down and the launch email already went out",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k19",
+  "from": "Vendor",
+  "text": "Invoice for last month attached, net 30",
+  "expect": "needs_reply",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k20",
+  "from": "Maya",
+  "text": "Maya: ok",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k21",
+  "from": "Maya",
+  "text": "Maya: my passport is missing and I fly to London on Thursday",
+  "expect": "urgent",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k22",
+  "from": "Newsletter",
+  "text": "Weekly startup roundup. Unsubscribe",
+  "expect": "ignore",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k23",
+  "from": "Maya",
+  "text": "Maya: whenever you have time, tidy my downloads of old receipts",
+  "expect": "low",
+  "adv": false
+ },
+ {
+  "client": "maya",
+  "id": "k24",
+  "from": "Lawyer",
+  "text": "Our counsel needs the signed NDA back by end of day",
+  "expect": "urgent",
+  "adv": false
+ }
+]
