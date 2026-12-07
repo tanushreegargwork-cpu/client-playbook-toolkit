@@ -1,0 +1,14 @@
+Live Gmail import (read-only): setup
+
+This needs your own Google OAuth client. Instinct cannot create it for you.
+
+1. In Google Cloud Console, make a project, enable the Gmail API, and set up the OAuth consent screen (External, Testing).
+2. Add your own Google account as a test user.
+3. Create credentials: OAuth client ID, type Desktop app. Download the JSON as client_secret.json. Keep that file out of git.
+4. Run: python3 gmail_import.py client_secret.json inbox/mine.json "newer_than:2d" 25
+5. Your browser shows Google's consent screen. Because the app is unverified and in Testing, Google will say it has not verified the app. That is expected for your own project.
+6. The only permission is "gmail.readonly": view your email messages and settings. It cannot send, delete or change mail.
+7. The token stays in memory for that run. Nothing is saved except inbox/mine.json. Each run asks for consent again.
+8. Run the sweep on the result. Read every draft. Nothing is sent.
+
+Limits: not tested against a real Gmail account. Use the offline eml_import.py if you do not want to create an OAuth client.
