@@ -55,6 +55,18 @@ Honest limits: the templates are starting points written by an AI assistant at t
 
 `reply_check.py` fills a reply template and runs it through the same guards as a sweep draft: Never-rule word stems, commitment words (refund, guarantee, promise), secrets, leftover `{fields}`, length. It matches word stems, so it can flag harmless text. A guard rail, not a lock. It sends nothing.
 
+## Offline email import
+
+`python3 eml_import.py <file.eml | folder of .eml | file.mbox> inbox/mine.json` turns exported mail into the inbox format the sweep reads. There is no Gmail connection and no login: you export mail yourself (for example with Google Takeout) and point this at the file. Quoted replies and signatures are cut, HTML is stripped, attachments are ignored, lines that mention a secret are dropped and counted, and each message is capped at 600 characters. Tested on made-up emails only, not on a real mailbox.
+
+## Handoff search
+
+`python3 handoff_search.py stripe --client northpeak --kind task_done --since 2026-10-01` searches the activity logs for past tasks, open items, preferences and accounts. It searches only what the logs hold, leaves out secret lines and says how many it left out.
+
+## Learning loop
+
+`learn.py` proposes new words for a client's Urgent list from the urgent messages the rules missed and a person corrected. It only proposes. Applying goes through `playbook_history`, so the change is logged and can be rolled back. **It is weak.** On a fresh set of 24 messages (`eval/heldout5.json`) learning from every earlier miss lifted urgent caught from 2 of 9 to 4 of 9 but added 3 false urgent; asking for a word to repeat twice learned nothing. Details in `eval/learning_loop_results.txt` (`python3 learn_eval.py`). Treat it as a way to log corrections, not a fix for detection.
+
 ## Approval queue and audit log
 
 `approval_queue.py` (demo step 6). Sweep drafts go into a queue. A person approves, edits or rejects each one.
@@ -105,7 +117,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 124 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 138 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
