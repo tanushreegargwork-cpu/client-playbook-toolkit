@@ -37,6 +37,11 @@ A VA with four clients lives in four sets of tools and four sets of rules: one c
 
 Honest limits: the templates are starting points written by an AI assistant at the owner's direction. They have not been tested with real clients, and they are not legal, medical or financial guidance. The "Urgent means" lists are suggestions. How well the sort catches them depends on the words in your playbook, so the detection numbers above still apply. `tests/test_templates.py` checks that each template has the eight sections and no contact details, not that it fits your client.
 
+
+## Reply and handoff library
+
+`replies/` holds eight plain-text templates (holding reply, urgent acknowledgement, reschedule, out of scope, payment reminder, booking confirmation, handoff introduction, handoff note header). `replies.py` fills the `{placeholders}` and refuses to produce text while any field is empty. It only fills text. It sends nothing, and a person reads every draft. The wording is generic and has not been tested with real clients. Try `python3 replies.py` to list the templates and their fields.
+
 ## Approval queue and audit log
 
 `approval_queue.py` (demo step 6). Sweep drafts go into a queue. A person approves, edits or rejects each one.
@@ -87,7 +92,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 94 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 100 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
