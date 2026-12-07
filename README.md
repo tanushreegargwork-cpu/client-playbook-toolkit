@@ -59,6 +59,15 @@ Honest limits: the templates are starting points written by an AI assistant at t
 
 `python3 eml_import.py <file.eml | folder of .eml | file.mbox> inbox/mine.json` turns exported mail into the inbox format the sweep reads. There is no Gmail connection and no login: you export mail yourself (for example with Google Takeout) and point this at the file. Quoted replies and signatures are cut, HTML is stripped, attachments are ignored, lines that mention a secret are dropped and counted, and each message is capped at 600 characters. Tested on made-up emails only, not on a real mailbox.
 
+## Optional: read-only Gmail import (self-run, local)
+
+`gmail_import.py` can read messages from your own Gmail into the same inbox format. It is optional and run by you, on your computer. The offline .eml/mbox import above is the default way in. There is no hosted service and this project makes no Gmail integration claim. The public demo is not connected to any mailbox.
+
+- Scope requested: `gmail.readonly` only ("View your email messages and settings"). It cannot send, compose, change or delete. The code refuses any API path other than reading messages.
+- Messages are processed in memory on your machine. Nothing is uploaded, no refresh token is kept, and replies are written only as local draft files, never as Gmail drafts.
+- You use your own Google Cloud OAuth desktop client. Google will show an "unverified app" notice for it. Google classes this scope as restricted, so this is for your own mailbox only.
+- Honest limit: tested against a fake Gmail server and made-up data only. Never run against a real mailbox. See `docs/GMAIL.txt`.
+
 ## Handoff search
 
 `python3 handoff_search.py stripe --client northpeak --kind task_done --since 2026-10-01` searches the activity logs for past tasks, open items, preferences and accounts. It searches only what the logs hold, leaves out secret lines and says how many it left out.
@@ -117,7 +126,7 @@ Python 3 only, no packages.
     python3 evaluate.py              # scoreboard
     python3 -m unittest discover -s tests -v
 
-Tests: 138 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
+Tests: 146 (the demo parity test needs Node and is skipped without it). The web demo in `docs/` is a JavaScript port of the same rules; a test checks that it gives the same answers as the Python code on all 44 messages.
 
 ## Safety notes
 
