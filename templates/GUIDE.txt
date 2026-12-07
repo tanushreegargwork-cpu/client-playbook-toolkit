@@ -1,0 +1,24 @@
+# Fill in a client playbook in 10 minutes
+
+Start from a file in `templates/`. Copy it into `playbooks/`, rename it `client-<name>.md`, and replace every `[bracket]`. Keep the eight section names exactly as they are, because `playbook.py` checks them.
+
+## Steps
+
+1. **Who (2 min).** Owner name, hours, timezone, how they like to be reached. One or two lines.
+2. **Channels (1 min).** Where messages arrive. Names of the tools only, no passwords or logins.
+3. **Tone (1 min).** Ask the client for one sentence, or copy two of their own replies and describe them. Say what to avoid.
+4. **Urgent means (2 min).** List the things that cost the client money or trust if they wait a day. Use plain words the client really uses ("overbooked", "chargeback"), because the rule-based sort only knows words it has been given.
+5. **Never (2 min).** The things the client has said no to. Write each as "Never ...". These feed the second check.
+6. **Approval (1 min).** Keep "draft only" in the first line. The checker fails without it.
+7. **Movable meetings and People (1 min).** Fixed, movable and protected time. Name the people whose messages matter.
+
+## Before you use it
+
+- The title of a template says FAKE so the checker accepts it. When you make a real playbook, keep the word FAKE out of anything that holds real client details, and keep real playbooks out of public repos. The checker in this repo is built for the demo data and will ask for FAKE; change that rule in your own private copy if you need to.
+- Run `python3 playbook.py playbooks` to check the sections.
+- Run a sweep on a few real messages and read every draft. Nothing is sent.
+- Add the words your client actually uses to Urgent means after the first week.
+
+## What these templates are not
+
+They are starting points written by an AI assistant at the owner's direction. They are examples of what such a playbook can say, not legal, medical or financial guidance, and they have not been tested with real clients. The urgent lists are suggestions: how well the sort catches them depends on the words in your playbook, and the detection numbers in the main README (1 of 9 urgent on an unseen set for plain rules) apply here too. A person must read every draft.
