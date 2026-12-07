@@ -15,11 +15,20 @@ def person_rule(pb, sender):
             return line.lower()
     return ""
 
+STRONG = re.compile(r"cancel+ed|declined|bounced|overbook|overbooked|stolen|stranded|outage|lawsuit|lawyer|threatening|"
+                    r"double[- ]charged|charged twice|wrong amount|locked out|lost power|not working|dead|never showed|rejected|rented to someone|"
+                    r"not answering|(?:cannot|can't|unable to) (?:book|see|log|access|pay|take)|no booking|error since|errors|journalist|reporter|story that runs|"
+                    r"chargeback|fraud|data breach|complaint|compalint|hurt|wired the wrong|will cancel|is missing|was lost")
+TIME = re.compile(r"today|tomorrow|tonight|this afternoon|end of day|before noon|within \d+|in \d+ days|in an hour|due by|deadline|expir|closing|fly in|guests land|fly to|payment closes|by friday|on thursday")
+PROBLEM = re.compile(r"wrong|missing|nobody has|not started|nothing has|stuck|waiting|failed|lost|no one|nobody|stranded|expiring|blank|empty|signed|not signed|need[s]? the|needs? .* back|unless|delayed|late")
+QUIET = re.compile(r"no rush|no hurry|whenever|when you get a minute|sometime|at some point|no need to rush")
+AUTO = re.compile(r"auto[- ]?reply|out of office|automatic reply|unsubscribe")
+
 def classify(pb, msg):
     text = msg["text"].lower()
     sender = msg["from"]
     rule = person_rule(pb, sender)
-    if "newsletter" in sender.lower() or "unsubscribe" in text:
+    if "newsletter" in sender.lower() or AUTO.search(text):
         return "ignore"
     if "always urgent" in rule:
         return "urgent"
@@ -32,7 +41,11 @@ def classify(pb, msg):
     hit = words(text) & key
     if hit or "within 24" in text:
         return "urgent"
-    if "low priority" in rule or "no rush" in text or "whenever" in text:
+    if STRONG.search(text) or (TIME.search(text) and PROBLEM.search(text)):
+        return "urgent"
+    if "low priority" in rule or QUIET.search(text):
+        return "low"
+    if "?" not in text and len(text.split()) <= 8 and re.search(r"\b(thanks|thank you|got it|noted|ok|great)\b", text):
         return "low"
     return "needs_reply"
 
