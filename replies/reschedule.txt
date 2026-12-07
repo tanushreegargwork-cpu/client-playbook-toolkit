@@ -1,0 +1,6 @@
+subject: Can we move {meeting}?
+Hi {name},
+
+Could we move {meeting} from {old_time} to one of these: {options}? Tell me which one works and I will update the calendar.
+
+{signoff}
